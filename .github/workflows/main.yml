@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         # Floor of the `engines` field, plus every current LTS line.
-        node: ['20', '22', '24']
+        node: ['20', '22', '24', '26']
         # Every major allowed by the `eslint` peerDependency range.
         eslint: ['8', '9', '10']
     steps:
@@ -39,7 +39,7 @@ jobs:
     - name: Download dependencies
       run: yarn install --frozen-lockfile
     - name: Install ESLint ${{ matrix.eslint }}
-      run: yarn add --dev eslint@${{ matrix.eslint }}
+      run: yarn add --dev eslint@${{ matrix.eslint }} --ignore-engines
     - name: Report resolved versions
       run: node -p "'node ' + process.version + ' / eslint ' + require('eslint/package.json').version"
     - name: Unit Test
